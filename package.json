@@ -1,9 +1,9 @@
 {
   "name": "kiro-approval-chime",
   "publisher": "localtools",
-  "version": "1.1.1",
-  "displayName": "Kiro Approval Chime",
-  "description": "Plays a custom sound for Kiro tool approval requests on macOS.",
+  "version": "1.2.0",
+  "displayName": "Approval Chime (Multi-IDE)",
+  "description": "Plays customizable, time-of-day scheduled sounds for tool approval requests in Kiro, Antigravity, VS Code, and other IDEs.",
   "engines": {
     "vscode": "^1.85.0"
   },
@@ -15,6 +15,14 @@
   },
   "contributes": {
     "commands": [
+      {
+        "command": "chime.configure",
+        "title": "Approval Chime: Configure Sounds & Schedule"
+      },
+      {
+        "command": "chime.setupHook",
+        "title": "Approval Chime: Setup IDE Hook / Integration"
+      },
       {
         "command": "chime.choose",
         "title": "Approval Chime: Choose Sound"
@@ -39,7 +47,47 @@
         "command": "chime.enable",
         "title": "Approval Chime: Enable for Workspace"
       }
-    ]
+    ],
+    "configuration": {
+      "title": "Approval Chime",
+      "properties": {
+        "approvalChime.provider": {
+          "type": "string",
+          "default": "auto",
+          "enum": [
+            "auto",
+            "kiro",
+            "antigravity",
+            "codex",
+            "chatgpt",
+            "vscode",
+            "custom"
+          ],
+          "description": "IDE provider used to listen for tool approval requests."
+        },
+        "approvalChime.notifyOnlyWhenUnfocused": {
+          "type": "boolean",
+          "default": false,
+          "description": "Only play chimes when the active IDE window or source desktop app (ChatGPT / Codex) is not in focus."
+        },
+        "approvalChime.customLogPath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional log file path to watch for any custom IDE or agent."
+        },
+        "approvalChime.customPattern": {
+          "type": "string",
+          "default": "",
+          "description": "Optional JavaScript RegExp pattern matched against each new line in customLogPath."
+        },
+        "approvalChime.cooldownMs": {
+          "type": "number",
+          "default": 250,
+          "minimum": 0,
+          "description": "Minimum milliseconds between consecutive chime triggers."
+        }
+      }
+    }
   },
   "activationEvents": [
     "onStartupFinished"
